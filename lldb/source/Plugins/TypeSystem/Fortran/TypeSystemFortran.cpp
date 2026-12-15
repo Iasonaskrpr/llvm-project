@@ -244,6 +244,7 @@ TypeSystemFortran::GetTypeInfo(opaque_compiler_type_t type,
     return builtin_type_flags | eTypeIsFloat;
   case FortranType::KIND_INTEGER:
     return builtin_type_flags | eTypeIsInteger | eTypeIsSigned;
+  case FortranType::KIND_UNSIGNED:
   case FortranType::KIND_LOGICAL:
     return builtin_type_flags | eTypeIsInteger;
   case FortranType::KIND_COMPLEX:
@@ -389,6 +390,7 @@ Encoding TypeSystemFortran::GetEncoding(opaque_compiler_type_t type) {
     return eEncodingIEEE754;
   case FortranType::KIND_INTEGER:
     return eEncodingSint;
+  case FortranType::KIND_UNSIGNED:
   case FortranType::KIND_LOGICAL:
     return eEncodingUint;
   default:
@@ -411,6 +413,8 @@ Format TypeSystemFortran::GetFormat(opaque_compiler_type_t type) {
     return eFormatBoolean;
   case FortranType::KIND_COMPLEX:
     return eFormatComplex;
+  case FortranType::KIND_UNSIGNED:
+    return eFormatUnsigned;
   default:
     return eFormatDefault;
   }
@@ -496,6 +500,7 @@ bool TypeSystemFortran::DumpTypeValue(
   format_data.SetByteOrder(m_byte_order);
   switch (static_cast<FortranType *>(type)->GetKind()) {
   case FortranType::KIND_INTEGER:
+  case FortranType::KIND_UNSIGNED:
   case FortranType::KIND_REAL:
     return DumpDataExtractor(format_data, &s, data_offset, format,
                              data_byte_size, /*item_count=*/1, UINT32_MAX,
@@ -539,6 +544,7 @@ void TypeSystemFortran::DumpTypeDescription(lldb::opaque_compiler_type_t type,
   case FortranType::KIND_INTEGER:
   case FortranType::KIND_LOGICAL:
   case FortranType::KIND_REAL:
+  case FortranType::KIND_UNSIGNED:
     s << base_type->GetName();
     break;
   default:

@@ -347,6 +347,8 @@ TEST_F(TestTypeSystemFortran, TestEncodingAndFormat) {
       m_ast->CreateBaseType(llvm::dwarf::DW_ATE_boolean, 32, "");
   CompilerType int_type =
       m_ast->CreateBaseType(llvm::dwarf::DW_ATE_signed, 32, "");
+  CompilerType uint_type =
+      m_ast->CreateBaseType(llvm::dwarf::DW_ATE_unsigned, 32, "");
   CompilerType real_type =
       m_ast->CreateBaseType(llvm::dwarf::DW_ATE_float, 32, "");
   CompilerType complex_type =
@@ -354,11 +356,13 @@ TEST_F(TestTypeSystemFortran, TestEncodingAndFormat) {
 
   EXPECT_EQ(logical_type.GetEncoding(), eEncodingUint);
   EXPECT_EQ(int_type.GetEncoding(), eEncodingSint);
+  EXPECT_EQ(uint_type.GetEncoding(), eEncodingUint);
   EXPECT_EQ(real_type.GetEncoding(), eEncodingIEEE754);
   EXPECT_EQ(complex_type.GetEncoding(), eEncodingIEEE754);
 
   EXPECT_EQ(logical_type.GetFormat(), eFormatBoolean);
   EXPECT_EQ(int_type.GetFormat(), eFormatDecimal);
+  EXPECT_EQ(uint_type.GetFormat(), eFormatUnsigned);
   EXPECT_EQ(real_type.GetFormat(), eFormatFloat);
   EXPECT_EQ(complex_type.GetFormat(), eFormatComplex);
 }
@@ -366,6 +370,8 @@ TEST_F(TestTypeSystemFortran, TestEncodingAndFormat) {
 TEST_F(TestTypeSystemFortran, TestGetTypeInfo) {
   CompilerType int_type =
       m_ast->CreateBaseType(llvm::dwarf::DW_ATE_signed, 32, "");
+  CompilerType uint_type =
+      m_ast->CreateBaseType(llvm::dwarf::DW_ATE_unsigned, 32, "");
   CompilerType real_type =
       m_ast->CreateBaseType(llvm::dwarf::DW_ATE_float, 32, "");
   CompilerType complex_type =
@@ -382,6 +388,12 @@ TEST_F(TestTypeSystemFortran, TestGetTypeInfo) {
   EXPECT_TRUE(int_flags & eTypeIsScalar);
   EXPECT_TRUE(int_flags & eTypeIsInteger);
   EXPECT_TRUE(int_flags & eTypeIsSigned);
+
+  uint32_t uint_flags = uint_type.GetTypeInfo();
+  EXPECT_TRUE(uint_flags & eTypeIsBuiltIn);
+  EXPECT_TRUE(uint_flags & eTypeHasValue);
+  EXPECT_TRUE(uint_flags & eTypeIsScalar);
+  EXPECT_TRUE(uint_flags & eTypeIsInteger);
 
   uint32_t real_flags = real_type.GetTypeInfo();
   EXPECT_TRUE(real_flags & eTypeIsBuiltIn);
