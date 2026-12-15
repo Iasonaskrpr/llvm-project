@@ -297,7 +297,10 @@ ifndef NO_TEST_COMMON_H
 endif
 
 CFLAGS += $(NO_LIMIT_DEBUG_INFO_FLAGS) $(ARCH_CFLAGS)
-FFLAGS += $(ARCH_CFLAGS)
+# gfortran does not recognize the -target option.
+ifneq "$(FC)" "gfortran"
+    FFLAGS += $(ARCH_CFLAGS)
+endif
 
 # Use this one if you want to build one part of the result without debug information:
 CFLAGS_NO_DEBUG = -O0 $(FRAMEWORK_INCLUDES) $(ARCH_CFLAGS) $(CFLAGS_EXTRAS) $(SYSROOT_FLAGS)
