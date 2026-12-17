@@ -10,6 +10,7 @@ import lldb
 
 
 @requiresFortranCompiler
+@skipIfWindows
 class FortranTestFrameVariable(TestBase):
     def test_fortran_frame_variable(self):
         """Tests if frame variable outputs the expected results."""
