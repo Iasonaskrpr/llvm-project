@@ -1096,7 +1096,8 @@ lldb::CompUnitSP SymbolFileDWARF::ParseCompileUnit(DWARFCompileUnit &dwarf_cu) {
           SupportFileList support_files;
           if (!ParseSupportFiles(dwarf_cu, support_files))
             return false;
-          if (support_files.GetSize() == 0)
+          if (support_files.GetSize() == 0 ||
+              !support_files.GetFileSpecAtIndex(0))
             return false;
           initialize_cu(support_files.GetSupportFileAtIndex(0),
                         eLanguageTypeUnknown, std::move(support_files));
